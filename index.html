@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>FloFit: Training, das zu dir passt</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="FloFit ist eine Trainings-App für Android: Gym, freies Training, Yoga und Dehnen in einer App.">
+<style>
+@font-face{font-family:Anton;src:url(Anton-Regular.woff2);font-display:swap}
+@font-face{font-family:Inter;src:url(Inter-Regular.woff2);font-display:swap}
+@font-face{font-family:Inter;font-weight:600;src:url(Inter-SemiBold.woff2);font-display:swap}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth}
+body{color-scheme:light;background:#F4F1EA;color:#0E0E0F;font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.08}
+h1{font-size:clamp(46px,8.4vw,104px)}h2{font-size:clamp(34px,5vw,60px)}h3{font-size:clamp(28px,3.4vw,42px)}
+a{color:inherit}:focus-visible{outline:3px solid #0E0E0F;outline-offset:3px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+.hero{background:#FF4D12;overflow:hidden}
+nav{display:flex;align-items:center;gap:8px 26px;padding-block:20px;flex-wrap:wrap}
+nav b{display:flex;align-items:center;gap:12px;font:400 32px/1 Anton,Impact,sans-serif;margin-right:auto}nav img{width:46px}
+nav a{font-weight:600;text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:1.25fr .75fr;gap:5vw;align-items:center;padding-block:clamp(24px,4vw,56px) 0}
+.top p{font-size:clamp(18px,1.7vw,22px);max-width:30em;margin:22px 0 28px}
+.soon{display:inline-block;background:#0E0E0F;color:#F4F1EA;font-weight:600;padding:15px 24px;border-radius:16px}
+.ph{background:#0E0E0F;border-radius:44px 44px 0 0;padding:12px 12px 0;width:min(100%,350px);justify-self:center;box-shadow:0 0 0 2px #0003;align-self:end}
+.ph video{width:100%;border-radius:33px 33px 0 0;aspect-ratio:9/14.4;object-fit:cover;object-position:top}
+.four{display:grid;grid-template-columns:1fr 1fr;background:#0E0E0F}
+figure{position:relative;height:clamp(360px,44vw,600px)}figure img{width:100%;height:100%;object-fit:cover}
+figcaption{position:absolute;inset:auto 0 0;color:#fff;padding:110px max(16px,4vw) 28px;background:linear-gradient(#0E0E0F00,#0E0E0FE0)}
+figcaption p{max-width:30em;margin-top:8px}
+.see{padding-block:clamp(56px,8vw,110px)}.see h2{max-width:14em;margin-bottom:clamp(28px,4vw,52px)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px)}
+.shots div>span{display:block;background:#0E0E0F;border-radius:30px;padding:9px}
+.shots img{border-radius:22px;width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.shots strong{display:block;font-size:20px;margin:20px 0 6px;line-height:1.3}
+.know{background:#0E0E0F;color:#F4F1EA;padding-block:clamp(56px,8vw,100px)}
+.know .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:5vw}dl{display:grid}
+dl div{border-top:1px solid #4A4A50;padding:20px 0;display:grid;grid-template-columns:1fr 1.5fr;gap:20px}dt{font-weight:600;font-size:19px}dd{color:#CFCAC0}
+footer{background:#FF4D12;padding-block:clamp(40px,5vw,70px) 40px}footer h2{margin-bottom:26px}
+details{border-top:2px solid #0E0E0F;padding:4px 0}summary{cursor:pointer;font-weight:600;padding:13px 0;font-size:18px}
+details p{max-width:44em;padding-bottom:16px}.last{border-top:2px solid #0E0E0F;padding-top:20px;font-size:15px}
+@media(max-width:760px){.top,.know .w{grid-template-columns:1fr}.top{gap:36px}.ph{width:270px}.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(16px,4vw));padding-inline:max(16px,4vw)}.shots>div{flex:0 0 min(76vw,300px);scroll-snap-align:center}dl div{grid-template-columns:1fr;gap:4px}nav a{font-size:16px}}
+@media(max-width:560px){.four{grid-template-columns:1fr}figure{height:340px}nav b{width:100%}}
+
+.plus{background:#0E0E0F;color:#F4F1EA;padding-block:clamp(44px,6vw,80px)}
+.plus .w{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(22px,2.6vw,40px)}
+.plus svg{width:54px;height:54px;display:block;margin-bottom:18px;stroke:#FF4D12;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.plus h2{font-size:clamp(25px,2.3vw,31px);margin-bottom:10px}.plus p{color:#CFCAC0}
+.plan{display:inline-block;background:#FF4D12;color:#0E0E0F;font-weight:600;font-size:14px;padding:3px 10px;border-radius:8px;margin-bottom:10px}
+.calc{background:#fff;padding-block:clamp(56px,8vw,104px)}.calc h2{max-width:15em;margin-bottom:14px}.calc .w>p{max-width:42em}
+ol{list-style:none;padding:0;margin:34px 0 22px;display:grid;gap:12px}
+li{display:grid;grid-template-columns:1.2fr 40px 1fr;gap:20px;align-items:center;background:#F4F1EA;border-radius:20px;padding:22px 26px;font-size:18px}
+li b{font:400 clamp(22px,2.4vw,30px)/1.15 Anton,Impact,sans-serif;text-transform:uppercase}li svg{width:40px;stroke:#FF4D12;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.knee{background:#FF4D12;padding-block:clamp(56px,8vw,100px)}.knee .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:5vw}.knee p{font-size:19px;max-width:36em}.knee p+p{margin-top:16px}
+.faq{background:#0E0E0F;color:#F4F1EA;padding-block:clamp(56px,8vw,100px)}.faq h2{margin-bottom:26px}.faq details{border-top:1px solid #4A4A50}.faq details:last-child{border-bottom:1px solid #4A4A50}.faq details p{color:#CFCAC0}.faq :focus-visible{outline-color:#FF4D12}
+@media(max-width:900px){.plus .w{grid-template-columns:1fr 1fr}.knee .w{grid-template-columns:1fr;gap:20px}}
+@media(max-width:560px){.plus .w{grid-template-columns:1fr}li{grid-template-columns:1fr;gap:8px;padding:20px}li svg{transform:rotate(90deg);width:30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero"><div class="w">
+<nav aria-label="Hauptmenü"><b><img src="flofit-emblem-ff.svg" alt="">FLOFIT</b><a href="#bereiche">Bereiche</a><a href="#app">Die App</a><a href="#fragen">Fragen</a></nav>
+<div class="top"><div><h1>Training, das zu dir passt</h1>
+<p>Eine App für das Fitnessstudio, für Training ohne Geräte, für Yoga und fürs Dehnen. Sie zeigt dir die Übungen, schlägt dir Gewichte vor und nimmt Rücksicht auf Beschwerden.</p>
+<span class="soon">Kostenlos, bald für Android</span></div>
+<div class="ph"><video id="film" src="flug.mp4" poster="flug.jpg" muted loop playsinline controls preload="metadata" aria-label="Film: Rundflug durch die vier Bereiche der App"></video></div></div></div></header>
+<main>
+<section class="plus" aria-label="Das Besondere an FloFit"><div class="w"><div><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M27 6 46 25 26 46 7 27V7h20Z"/><circle cx="17" cy="17" r="3"/><path d="m22 33 11-11"/></svg><h2>Vollständig kostenlos</h2><p>Kein Abo, keine Käufe, keine Werbung. Du brauchst auch kein Konto.</p></div><div><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M27 46C10 34 6 26 6 18a10 10 0 0 1 21-4 10 10 0 0 1 21 4c0 8-4 16-21 28Z"/><path d="M14 26h7l4-8 5 14 3-6h7"/></svg><h2>Rücksicht auf Beschwerden</h2><p>Sag FloFit, welche Gelenke dir Probleme machen. Unpassende Übungen lässt es weg oder macht sie leichter.</p></div><div><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M7 46h40M13 38V28M24 38V20M35 38V12"/><path d="m40 14 6-6m0 0h-7m7 0v7"/></svg><h2>Intelligente Trainingsplanung</h2><p>FloFit wertet deine Sätze aus und berechnet, wann mehr oder weniger Gewicht sinnvoll ist. Du entscheidest.</p></div><div><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="20"/><path d="M7 27h40M27 7c13 12 13 28 0 40-13-12-13-28 0-40Z"/></svg><h2>Deutsch und Englisch</h2><span class="plan">Englisch in Arbeit</span><p>FloFit startet auf Deutsch, Englisch kommt dazu. Weitere Sprachen folgen.</p></div></div></section>
+<section class="four" id="bereiche">
+<figure><img src="gym.jpg" alt="Mann trainiert an der Brustpresse in einem hellen Studio"><figcaption><h3>Gym</h3><p>Pläne für Geräte, Kabelzüge und Hanteln im Fitnessstudio. Fast jede Übung siehst du als Film.</p></figcaption></figure>
+<figure><img src="frei.jpg" alt="Mann im Liegestütz auf einer Wiese"><figcaption><h3>Freies Training</h3><p>Zu Hause oder draußen, ohne Studio. 46 Übungen brauchen gar kein Zubehör.</p></figcaption></figure>
+<figure><img src="yoga.jpg" alt="Mann im Krieger auf einem Steg am See"><figcaption><h3>Yoga</h3><p>14 Einheiten mit Bildern und Stimme, auch fürs Büro oder morgens im Bett.</p></figcaption></figure>
+<figure><img src="dehnen.jpg" alt="Mann dehnt die Schulter im Wohnzimmer"><figcaption><h3>Dehnen</h3><p>9 kurze Abläufe. Eine Stimme sagt dir, wann du die Seite wechselst.</p></figcaption></figure>
+</section>
+<section class="calc"><div class="w"><h2>So plant FloFit dein nächstes Training</h2><p>Nach jedem Satz tippst du an, wie viele Wiederholungen du geschafft hast und wie viele noch gegangen wären. Daraus berechnet die App den nächsten Vorschlag.</p><ol><li><span>Du schaffst in allen Sätzen die obere Zielzahl.</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 20h29M23 9l11 11-11 11"/></svg><b>Eine Stufe mehr Gewicht</b></li><li><span>Du liegst dazwischen.</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 20h29M23 9l11 11-11 11"/></svg><b>Gleiches Gewicht, eine Wiederholung mehr</b></li><li><span>Du bleibst zweimal deutlich darunter.</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 20h29M23 9l11 11-11 11"/></svg><b>Eine Stufe leichter</b></li></ol><p>Jeden Vorschlag kannst du annehmen oder ablehnen. Dahinter stehen feste Regeln, die direkt auf deinem Handy laufen.</p></div></section><section class="knee"><div class="w"><h2>Das Knie zwickt? Sag es der App.</h2><div><p>Du kannst Schulter, Nacken, Rücken, Ellenbogen, Hüfte, Knie und Fuß angeben und wie stark es dich stört. Ändern kannst du das jederzeit.</p><p>Ein Beispiel: Bei Schmerzen vorn am Knie lässt FloFit die Kniebeuge mit der Langhantel weg und gibt dir an der Beinpresse einen Hinweis, wie du die Füße stellst.</p><p><strong>FloFit ersetzt keine ärztliche Beratung. Bei starken oder neuen Schmerzen geh bitte zum Arzt.</strong></p></div></div></section><section class="see w" id="app"><h2>Du siehst immer, was als Nächstes kommt</h2>
+<div class="shots" tabindex="0" aria-label="Bildschirme aus der App">
+<div><span><img src="s-gym.png" alt="App: Beinpresse mit Film, Gewicht und Wiederholungen"></span><strong>Satz für Satz</strong><p>Du siehst die Übung und das vorgeschlagene Gewicht. Ist das Gerät besetzt, bekommst du eine passende Ersatzübung.</p></div>
+<div><span><img src="s-frei.jpg" alt="App: Pause vor dem Liegestütz mit Countdown"></span><strong>Pause, dann los</strong><p>Groß und gut lesbar: welche Übung kommt und wann es weitergeht.</p></div>
+<div><span><img src="s-fort.jpg" alt="App: Fortschritt mit Kraft, Cardio und Bestleistungen"></span><strong>Dein Fortschritt</strong><p>Kraft, Ausdauer und persönliche Rekorde auf einen Blick. Die Werte im Bild sind Beispiele.</p></div>
+</div></section>
+<section class="faq" id="fragen"><div class="w"><h2>Fragen und Antworten</h2><details open><summary>Muss ich schon trainiert haben?</summary><p>Nein. FloFit gibt dir einen fertigen Plan und zeigt dir die Übungen. Für dein erstes Gewicht rechnet es vorsichtig aus deinen Angaben. Fühlt es sich zu schwer an, nimm weniger.</p></details><details><summary>Und wenn ich schon lange trainiere?</summary><p>Du kannst Pläne anpassen, Übungen tauschen und deine Werte über Wochen und Monate verfolgen.</p></details><details><summary>Ist FloFit wirklich kostenlos?</summary><p>Ja, alle Funktionen. Wer mag, kann freiwillig etwas spenden.</p></details><details><summary>Was passiert mit meinen Daten?</summary><p>Dein Training und deine Angaben zu Beschwerden werden auf deinem Handy gespeichert. Es gibt kein Konto und kein Tracking.</p></details><details><summary>Gibt es FloFit für das iPhone?</summary><p>Zuerst kommt FloFit für Android. Eine iPhone-Fassung ist nicht angekündigt.</p></details></div></section>
+</main>
+<footer><div class="w"><h2>Bald für Android</h2>
+<details id="impressum"><summary>Impressum</summary><p>Florian Lauterbach<br>Bleichstraße 5<br>58089 Hagen<br>E-Mail: kontakt@flofit.app (wird noch eingerichtet)</p></details>
+<details id="datenschutz"><summary>Datenschutz</summary><p>Diese Seite setzt keine Cookies und lädt keine Inhalte von anderen Anbietern. Schriften, Bilder und Film liegen auf der Seite selbst. </p><p>Verantwortlich: Florian Lauterbach, Bleichstraße 5, 58089 Hagen.</p><p>E-Mail: kontakt@flofit.app (wird noch eingerichtet)</p><p><b>Hosting:</b> Die Seite liegt bei GitHub Pages, einem Dienst von GitHub (GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande, und GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA). Beim Aufruf speichert GitHub deine IP-Adresse aus Sicherheitsgründen. Ich werte diese Daten nicht aus. Grundlage ist mein berechtigtes Interesse, die Seite sicher und zuverlässig anzubieten (Art. 6 Abs. 1 Buchst. f DSGVO). Die Daten können in die USA gelangen. GitHub ist nach eigenen Angaben nach dem EU-US Data Privacy Framework zertifiziert. Wie lange GitHub speichert, richtet sich nach der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p><p><b>E-Mail:</b> Wenn du schreibst, verwende ich deine Angaben nur, um dir zu antworten, und lösche sie, sobald sie nicht mehr gebraucht werden. Das Postfach liegt bei der STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin.</p><p><b>Deine Rechte:</b> Du kannst Auskunft, Berichtigung, Löschung oder Einschränkung verlangen und der Verarbeitung widersprechen. Du kannst dich auch bei einer Datenschutzbehörde beschweren, zum Beispiel bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen.</p></details>
+<p class="last">Personen in Bildern und Filmen sind mit KI erstellt.</p></div></footer>
+<script>{const v=document.getElementById('film');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(()=>{})}</script>
+</body></html>
